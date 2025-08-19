@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Box-Model Project</title>
+    <style>
+        body {
+            background-color: aliceblue;
+            font-size: medium;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            width: 350px;
+            height: 350px;
+            background-color: red;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            margin: 20px;
+            transition: all 0.3s ease;
+        }
+        .container-2 {
+            width: 320px;
+            height: 320px;
+            background-color: rgb(224, 235, 65);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px;
+            border: 5px solid black;   /* default border */
+            transition: all 0.3s ease;
+        }
+        .container-3 {
+            width: 250px;
+            height: 250px;
+            background-color: cornflowerblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 10px;
+            text-align: center;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .slider{
+            background: gainsboro;
+            width: 800px;
+            padding: 20px;
+            margin: auto;
+            border-radius: 8px;
+        }
+        .control{
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .control label{
+            width: 100px;
+            font-weight: bold;
+        }
+        .control input{
+            flex: 1;
+            margin: 0 10px;
+        }
+        .letter{
+            width:800px;
+            padding:20px;
+            background-color: gainsboro;
+            margin-top: 40px;
+            border-radius: 8px;
+        }
+        .legend {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+        .legend div {
+            margin-right: 10px;
+        }
+        .sq, .sq0, .sq1, .sq2 {
+            width: 18px;
+            height: 18px;
+            border: 2px dashed black;
+        }
+        .sq { background-color: white; }
+        .sq2 { background-color: red; }
+        .sq0 { background-color: yellow; }
+        .sq1 { background-color: cornflowerblue; }
+    </style>
+</head>
+<body>
+    <h1>CSS Box Model Demonstration</h1>
+    
+    <div class="container" id="outerBox">
+        <div class="container-2" id="borderBox">
+            <div class="container-3" id="contentBox">
+                <p>Content</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="slider">
+        <div class="control">
+            <label>Margin:</label>
+            <input type="range" id="marginRange" min="0" max="50" value="20">
+            <span id="marginValue">20px</span>
+        </div>
+
+        <div class="control">
+            <label>Border:</label>
+            <input type="range" id="borderRange" min="0" max="20" value="5">
+            <span id="borderValue">5px</span>
+        </div>
+
+        <div class="control">
+            <label>Padding:</label>
+            <input type="range" id="paddingRange" min="0" max="50" value="20">
+            <span id="paddingValue">20px</span>
+        </div>
+    </div>
+        
+    <div class="letter">
+        <h1 style="text-align: center;">Box Model Components</h1>
+        <div class="legend"><div class="sq"></div><p><strong>Margin</strong> - Space outside the border (transparent).</p></div>
+        <div class="legend"><div class="sq2"></div><p><strong>Border</strong> - Surrounds the padding and content.</p></div>
+        <div class="legend"><div class="sq0"></div><p><strong>Padding</strong> - Space between border and content.</p></div>
+        <div class="legend"><div class="sq1"></div><p><strong>Content</strong> - Actual content of the box.</p></div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const marginSlider = document.getElementById('marginRange');
+        const borderSlider = document.getElementById('borderRange');
+        const paddingSlider = document.getElementById('paddingRange');
+
+        const outerBox = document.getElementById('outerBox');
+        const borderBox = document.getElementById('borderBox');
+        const contentBox = document.getElementById('contentBox');
+
+        const marginValue = document.getElementById('marginValue');
+        const borderValue = document.getElementById('borderValue');
+        const paddingValue = document.getElementById('paddingValue');
+
+        marginSlider.addEventListener('input', function() {
+            outerBox.style.margin = this.value + 'px';
+            marginValue.textContent = this.value + 'px';
+        });
+
+        borderSlider.addEventListener('input', function() {
+            borderBox.style.borderWidth = this.value + 'px';
+            borderValue.textContent = this.value + 'px';
+        });
+
+        paddingSlider.addEventListener('input', function() {
+            contentBox.style.padding = this.value + 'px';
+            paddingValue.textContent = this.value + 'px';
+        });
+    });
+    </script>    
+</body>
+</html>
